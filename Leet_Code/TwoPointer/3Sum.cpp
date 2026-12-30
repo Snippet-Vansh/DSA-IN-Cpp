@@ -1,0 +1,59 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        vector<vector<int>> ans;
+        sort(nums.begin(), nums.end());
+        int n = nums.size();
+
+        for (int i = 0; i < n - 2; i++) {
+            if (nums[i] > 0) break;                        // sum can't be 0 anymore
+            if (i > 0 && nums[i] == nums[i - 1]) continue; // skip duplicate first element
+
+            int left = i + 1, right = n - 1;
+
+            while (left < right) {
+                int sum = nums[i] + nums[left] + nums[right];
+
+                if (sum < 0) {
+                    left++;
+                } else if (sum > 0) {
+                    right--;
+                } else {
+                    ans.push_back({nums[i], nums[left], nums[right]});
+                    left++;
+                    right--;
+
+                    // skip duplicate second and third elements
+                    while (left < right && nums[left] == nums[left - 1]) left++;
+                    while (left < right && nums[right] == nums[right + 1]) right--;
+                }
+            }
+        }
+        return ans;
+    }
+};
+
+int main() {
+    int n;
+    cout << "Enter size: ";
+    cin >> n;
+
+    vector<int> nums(n);
+    cout << "Enter elements: ";
+    for (int& x : nums) cin >> x;
+
+    Solution s;
+    vector<vector<int>> result = s.threeSum(nums);
+
+    cout << "Triplets with sum 0:" << endl;
+    for (const auto& t : result) {
+        cout << "[" << t[0] << ", " << t[1] << ", " << t[2] << "]" << endl;
+    }
+
+    return 0;
+}
